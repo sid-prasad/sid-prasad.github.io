@@ -215,13 +215,8 @@
       display: none;
     }
 
-    .research-list[data-view="all"] .research-venue,
     .research-list[data-view="all"] .research-blurb {
       display: none;
-    }
-
-    .research-venue {
-      white-space: nowrap;
     }
 
     .research-blurb {
@@ -375,7 +370,7 @@
 
       <ul class="research-list" id="publications" data-view="selected">
 
-        <li data-selected data-venue="ICLR 2027"
+        <li data-selected
           data-blurb='An auction for priority in LLM serving systems. Sits atop <a href="https://github.com/sgl-project/sglang">SGLang</a> with no performance degradation.'>
           <a href="https://arxiv.org/pdf/2609.40070">Inference Auctions</a><br />
           with <a class="author-link" href="https://keeganharris.github.io/">Keegan Harris</a>,
@@ -385,8 +380,7 @@
           <i>International Conference on Learning Representations (ICLR)</i> 2027
         </li>
 
-        <li data-selected data-venue="ICLR 2027"
-          data-blurb="New mechanisms for credit attribution for AI-generated content.">
+        <li data-selected data-blurb="New mechanisms for credit attribution for AI-generated content.">
           <a href="https://arxiv.org/pdf/2605.06920">In-Context Credit Assignment via the Core</a><br />
           with <a class="author-link" href="https://keeganharris.github.io/">Keegan Harris</a> and
           <a class="author-link" href="https://ashertrockman.com/">Asher Trockman</a><br />
@@ -407,7 +401,7 @@
           <i>arXiv</i> 2026
         </li>
 
-        <li data-selected data-venue="NeurIPS 2023, Math of OR 2026"
+        <li data-selected
           data-blurb="A general framework for mechanism design with predictions about the agents' types."><a
             href="https://arxiv.org/pdf/2302.14234.pdf">Bicriteria Multidimensional Mechanism Design with Side
             Information</a><br />
@@ -418,7 +412,7 @@
               paper</a>)</small>
         </li>
 
-        <li data-selected data-venue="AAAI 2026"
+        <li data-selected
           data-blurb="Directly improves the auction design used by various countries to award spectrum licenses."><a
             href="papers/core_aaai-26.pdf">Weakest Bidder Types and New Core-Selecting Combinatorial
             Auctions</a><br />
@@ -435,7 +429,7 @@
           <i>arXiv</i> 2025
         </li>
 
-        <li data-selected data-venue="IJCAI 2025"
+        <li data-selected
           data-blurb="We invent a new cutting plane of practical relevance to MIP solvers and characterize when it is facet defining.">
           <a href="https://arxiv.org/pdf/2401.13773.pdf">New Sequence-Independent Lifting Techniques for Cover
             Inequalities and When They Induce Facets</a><br />
@@ -567,13 +561,6 @@
       }
 
       if (entry.hasAttribute("data-selected")) {
-        if (entry.dataset.venue) {
-          const venue = document.createElement("strong");
-          venue.className = "research-venue";
-          venue.textContent = entry.dataset.venue;
-          title.after(" ", venue);
-        }
-
         const blurb = document.createElement("p");
         blurb.className = "research-blurb";
         blurb.innerHTML = entry.dataset.blurb;
