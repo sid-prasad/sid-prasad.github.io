@@ -221,8 +221,6 @@
     }
 
     .research-venue {
-      color: var(--muted);
-      font-size: 0.9em;
       white-space: nowrap;
     }
 
@@ -570,9 +568,9 @@
 
       if (entry.hasAttribute("data-selected")) {
         if (entry.dataset.venue) {
-          const venue = document.createElement("span");
+          const venue = document.createElement("strong");
           venue.className = "research-venue";
-          venue.textContent = `(${entry.dataset.venue})`;
+          venue.textContent = entry.dataset.venue;
           title.after(" ", venue);
         }
 
